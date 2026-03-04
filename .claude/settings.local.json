@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "WebFetch(domain:dita.com)",
+      "WebFetch(domain:www.framesdirect.com)"
+    ]
+  }
+}

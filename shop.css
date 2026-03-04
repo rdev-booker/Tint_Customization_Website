@@ -1,0 +1,1314 @@
+/* ============================================================
+   THE LENS ATELIER — Shop: Frame Selection & Lens Customiser
+   ============================================================ */
+
+/* ── View transition wrapper ─────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.view-wrap {
+  animation: fadeInUp 0.42s ease forwards;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.view-wrap--exit {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+/* ── Frame Selection ─────────────────────────────────────────── */
+.frame-section {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 5.5rem 2.5rem 7rem;
+}
+
+.frame-section__header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.frame-section__eyebrow {
+  display: block;
+  font-family: 'Georgia', serif;
+  font-size: 0.67rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #b0a89e;
+  margin-bottom: 1.2rem;
+}
+
+.frame-section__title {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  line-height: 1.05;
+  margin-bottom: 1.1rem;
+}
+
+.frame-section__subtitle {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #9a918a;
+  letter-spacing: 0.03em;
+  margin-bottom: 2.6rem;
+}
+
+.frame-section__rule {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #c8bfb6, transparent);
+  margin: 0 auto;
+}
+
+/* ── Frame Grid ──────────────────────────────────────────────── */
+.frame-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+/* ── Frame Card ──────────────────────────────────────────────── */
+.frame-card {
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #eae5df;
+  outline: none;
+  text-align: left;
+  transition: border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+}
+
+.frame-card:hover,
+.frame-card:focus-visible {
+  border-color: #b5aca2;
+  box-shadow: 0 14px 52px rgba(26, 26, 26, 0.09);
+  transform: translateY(-3px);
+}
+
+/* Featured card spans both columns */
+.frame-card--featured {
+  grid-column: 1 / -1;
+}
+
+/* 5:3 image container — standard cards */
+.frame-card__image-wrap {
+  aspect-ratio: 5 / 3;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Featured card: wider cinematic ratio */
+.frame-card--featured .frame-card__image-wrap {
+  aspect-ratio: 21 / 8;
+}
+
+.frame-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.frame-card:hover .frame-card__image {
+  transform: scale(1.02);
+}
+
+/* Featured: fill the cinematic frame */
+.frame-card--featured .frame-card__image {
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+/* Card index number — upper-left of image */
+.frame-card__num {
+  position: absolute;
+  top: 1rem;
+  left: 1.15rem;
+  font-family: 'Georgia', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: rgba(138, 131, 122, 0.75);
+  z-index: 1;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.frame-card:hover .frame-card__num {
+  color: rgba(250, 249, 247, 0.6);
+}
+
+/* Hover overlay */
+.frame-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 12, 10, 0.76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+.frame-card:hover .frame-card__overlay,
+.frame-card:focus-visible .frame-card__overlay {
+  opacity: 1;
+}
+
+.frame-card__overlay-cta {
+  font-size: 0.77rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #faf9f7;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+/* Animated underline: grows from left on hover */
+.frame-card__overlay-cta::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(250, 249, 247, 0.5);
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.38s ease;
+}
+
+.frame-card:hover .frame-card__overlay-cta::after {
+  transform: scaleX(1);
+}
+
+/* Card info strip */
+.frame-card__info {
+  padding: 1.4rem 1.65rem 1.65rem;
+  border-top: 1px solid #eae5df;
+}
+
+.frame-card__maison {
+  display: inline-block;
+  font-size: 0.61rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9a918a;
+  border: 1px solid #ddd6ce;
+  padding: 0.17rem 0.62rem;
+  margin-bottom: 0.8rem;
+}
+
+.frame-card__name {
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 0.35rem;
+}
+
+.frame-card__model {
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: #9a918a;
+  font-style: italic;
+}
+
+/* ── Lens Customiser ─────────────────────────────────────────── */
+.customiser {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem 9rem; /* bottom clearance for fixed bar */
+  min-height: calc(100vh - 76px);
+}
+
+/* Back link */
+.customiser__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Georgia', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5a5550;
+  padding: 0;
+  margin-bottom: 2.8rem;
+  transition: color 0.2s ease;
+}
+
+.customiser__back:hover {
+  color: #1a1a1a;
+}
+
+/* Two-column layout */
+.customiser__layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4.5rem;
+  align-items: start;
+}
+
+/* Left aside — sticky frame preview */
+.customiser__aside {
+  position: sticky;
+  top: calc(76px + 2rem);
+}
+
+.customiser__aside-img-wrap {
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  border: 1px solid #e4dfd8;
+  margin-bottom: 1.2rem;
+}
+
+.customiser__aside-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.customiser__aside-maison {
+  display: inline-block;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a837a;
+  border: 1px solid #d4cdc6;
+  padding: 0.18rem 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.customiser__aside-name {
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 0.3rem;
+}
+
+.customiser__aside-model {
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: #8a837a;
+  font-style: italic;
+}
+
+/* Option groups */
+.opt-group {
+  border: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+}
+
+.opt-group__legend {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e8e4de;
+  width: 100%;
+}
+
+.opt-group__note {
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: #8a837a;
+  text-transform: none;
+  font-style: italic;
+}
+
+/* Pill row (prescription + treatment) */
+.opt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.opt-pill {
+  background: none;
+  border: 1px solid #d4cdc6;
+  font-family: 'Georgia', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: #5a5550;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.opt-pill:hover {
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+}
+
+.opt-pill--on {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #faf9f7;
+}
+
+/* Material cards grid */
+.opt-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.opt-card {
+  background: none;
+  border: 1px solid #d4cdc6;
+  font-family: 'Georgia', serif;
+  cursor: pointer;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.opt-card:hover {
+  border-color: #1a1a1a;
+}
+
+.opt-card--on {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+.opt-card__title {
+  font-size: 0.76rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  transition: color 0.2s ease;
+}
+
+.opt-card__desc {
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: #8a837a;
+  font-style: italic;
+  transition: color 0.2s ease;
+}
+
+.opt-card--on .opt-card__title,
+.opt-card--on .opt-card__desc {
+  color: #faf9f7;
+}
+
+/* Fixed summary / CTA bar */
+.customiser__bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 900;
+  background: rgba(250, 249, 247, 0.97);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid #e4dfd8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.1rem 2.5rem;
+}
+
+.customiser__bar-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: #5a5550;
+}
+
+.customiser__bar-frame {
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+
+.customiser__bar-sep {
+  color: #c8c0b8;
+}
+
+.customiser__bar-cta {
+  font-family: 'Georgia', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: #1a1a1a;
+  color: #faf9f7;
+  border: 1px solid #1a1a1a;
+  padding: 0.75rem 1.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.customiser__bar-cta:hover {
+  background: transparent;
+  color: #1a1a1a;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+
+/* Tablet — collapse customiser columns */
+@media (max-width: 860px) {
+  .customiser__layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .customiser__aside {
+    position: static;
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    column-gap: 1.2rem;
+    align-items: center;
+  }
+
+  .customiser__aside-img-wrap {
+    margin-bottom: 0;
+    grid-row: 1 / 4;
+  }
+
+  .opt-cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .customiser__bar {
+    gap: 1rem;
+    padding: 0.9rem 1.5rem;
+  }
+}
+
+/* Mobile — single column everything */
+@media (max-width: 640px) {
+  .frame-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .frame-section {
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  .frame-card--featured .frame-card__image-wrap {
+    aspect-ratio: 5 / 3;  /* revert to standard on mobile — cinematic is too short */
+  }
+
+  .frame-section__title {
+    letter-spacing: 0.09em;
+  }
+
+  .customiser {
+    padding: 2.5rem 1.25rem 10rem;
+  }
+
+  .opt-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .customiser__bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .customiser__bar-summary {
+    gap: 0.4rem;
+  }
+
+  .customiser__bar-cta {
+    text-align: center;
+    padding: 0.85rem;
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   LENS CUSTOMISER — lc__ namespace
+   ============================================================ */
+
+/* ── Outer wrapper ───────────────────────────────────────────── */
+.lc {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2.5rem 9rem;
+  min-height: calc(100vh - 76px);
+}
+
+/* ── Header: back link + title ───────────────────────────────── */
+.lc__header {
+  margin-bottom: 3rem;
+}
+
+.lc__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Georgia', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a837a;
+  padding: 0;
+  margin-bottom: 1.1rem;
+  transition: color 0.2s ease;
+}
+
+.lc__back:hover {
+  color: #1a1a1a;
+}
+
+.lc__title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+
+/* ── Two-column layout ───────────────────────────────────────── */
+.lc__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ── LEFT: Preview Stage ─────────────────────────────────────── */
+.lc__stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Aspect-ratio container — image + canvas stack here */
+.lc__preview-wrap {
+  position: relative;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  border: 1px solid #e4dfd8;
+  background: #fff;   /* white base ensures multiply blend reads cleanly */
+}
+
+/* Decorative corner marks */
+.lc__corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.lc__corner--tl {
+  top: 10px;
+  left: 10px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+.lc__corner--tr {
+  top: 10px;
+  right: 10px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+.lc__corner--bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+.lc__corner--br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Frame image */
+.lc__frame-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+/* Canvas overlay — sits pixel-perfect over the image */
+.lc__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: default;
+}
+
+.lc__canvas--active {
+  cursor: crosshair;
+}
+
+/* Dark badge: frame name + model number */
+.lc__badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 5;
+  background: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 0.45rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  pointer-events: none;
+}
+
+.lc__badge-name {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #faf9f7;
+}
+
+.lc__badge-model {
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: #9a928a;
+  font-style: italic;
+}
+
+/* ── Lens side targeting overlay (hover while in select mode) ── */
+.lc__side-hover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  pointer-events: none;
+  border: 1.5px solid rgba(201, 164, 62, 0.55);
+  background: rgba(201, 164, 62, 0.06);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.9rem;
+}
+
+.lc__side-hover--left  { left: 0; border-right: none; }
+.lc__side-hover--right { right: 0; border-left: none; }
+
+.lc__side-hover-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9a43e;
+  background: rgba(10, 8, 6, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 0.28rem 0.65rem;
+}
+
+/* Chip pulses gold when cursor targets that side */
+.lc__chip--targeting {
+  border-color: #c9a43e;
+  animation: chip-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes chip-pulse {
+  0%, 100% { border-color: rgba(201,164,62,0.35); background: transparent; }
+  50%       { border-color: rgba(201,164,62,0.9);  background: #fdfaf4;     }
+}
+
+/* ── In-preview empty-state hint ────────────────────────────── */
+.lc__hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.lc__hint-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255,255,255,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.8);
+  font-size: 1.1rem;
+  animation: lc-pulse 2s ease-in-out infinite;
+}
+
+@keyframes lc-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.08); }
+}
+
+.lc__hint-text {
+  background: rgba(10, 8, 6, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #faf9f7;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.75rem;
+  white-space: nowrap;
+}
+
+/* CORS error notice */
+.lc__cors-warn {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: #8a3a2a;
+  border: 1px solid #e4cfc8;
+  background: #fdf5f3;
+  padding: 0.6rem 0.9rem;
+}
+
+/* ── Action buttons ──────────────────────────────────────────── */
+.lc__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 46px;   /* locks row height so chip appearance below never causes shift */
+}
+
+/* Primary: Select Lens Areas */
+.lc__btn--select {
+  flex: 1;
+  height: 46px;       /* explicit height — text changes won't reflow the row */
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  font-family: 'Georgia', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #faf9f7;
+  padding: 0 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lc__btn--select:hover:not(:disabled) {
+  background: #2e2a26;
+  border-color: #2e2a26;
+}
+
+.lc__btn--select.lc__btn--on {
+  background: #3a2e1e;
+  border-color: #3a2e1e;
+}
+
+/* Ghost: Clear Lenses */
+.lc__btn--clear {
+  background: none;
+  border: none;
+  font-family: 'Georgia', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9a928a;
+  height: 46px;       /* matches select button height — always vertically centred */
+  padding: 0 0.25rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease;
+  white-space: nowrap;
+  flex-shrink: 0;     /* never gets squeezed by the select button */
+}
+
+.lc__btn--clear:hover:not(:disabled) {
+  color: #b03020;
+}
+
+.lc__btn--select:disabled,
+.lc__btn--clear:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── Lens status chips ───────────────────────────────────────── */
+.lc__chips {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.lc__chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid #e4dfd8;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.lc__chip--active {
+  border-color: #a09890;
+  background: #faf9f7;
+}
+
+.lc__chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4cdc6;
+  flex-shrink: 0;
+  transition: background 0.25s ease;
+}
+
+.lc__chip--active .lc__chip-dot {
+  background: #1a1a1a;
+}
+
+/* When a tint colour is live the dot is set via inline style — override default */
+.lc__chip--tinted .lc__chip-dot {
+  box-shadow: 0 0 0 1.5px #faf9f7, 0 0 0 3px currentColor;
+}
+
+.lc__chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.lc__chip-label {
+  font-size: 0.63rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  white-space: nowrap;
+}
+
+.lc__chip-status {
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: #8a837a;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.lc__chip-status--pending {
+  color: #b09060;  /* warm amber nudge for "area set, pick a colour" */
+}
+
+/* ── RIGHT: Tint Controls placeholder ───────────────────────── */
+.lc__tint {
+  border: 1px solid #e8e4de;
+  padding: 2.8rem 2.5rem;
+  position: sticky;
+  top: calc(76px + 2rem);
+}
+
+.lc__tint-step {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a837a;
+  margin-bottom: 0.75rem;
+}
+
+.lc__tint-heading {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.lc__tint-body {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #5a5550;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.8rem;
+}
+
+/* Nudge shown when lens areas are set but no colour chosen yet */
+.lc__tint-nudge {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b09060;
+  border-left: 2px solid #c9a43e;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1.5rem;
+  background: #fdfaf4;
+}
+
+/* ── Colour swatches ─────────────────────────────────────────── */
+.lc__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+}
+
+.lc__swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  /* Subtle shadow to lift swatch off light background */
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.14);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+}
+
+.lc__swatch:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.22);
+}
+
+/* Gold ring for active swatch */
+.lc__swatch--active {
+  box-shadow:
+    0 0 0 2.5px #faf9f7,
+    0 0 0 4.5px #c9a43e;
+  transform: scale(1.08);
+}
+
+.lc__swatch--active:hover {
+  transform: scale(1.12);
+}
+
+/* Active colour label row */
+.lc__tint-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 1.6rem;
+  border-top: 1px solid #e8e4de;
+  padding-top: 1rem;
+}
+
+.lc__tint-label-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.lc__tint-label-name {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+
+.lc__tint-label-hex {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: #8a837a;
+  font-style: italic;
+}
+
+.lc__tint-label-none {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c0b9b1;
+}
+
+.lc__tint-label-sep {
+  font-size: 0.65rem;
+  color: #c0b9b1;
+  flex-shrink: 0;
+}
+
+/* ── Gradient mode toggle ────────────────────────────────────── */
+.lc__mode-section {
+  margin-bottom: 1.4rem;
+}
+
+.lc__mode-label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a837a;
+  margin-bottom: 0.6rem;
+}
+
+.lc__mode-toggle {
+  display: flex;
+  gap: 0;
+  border: 1px solid #d4cdc6;
+}
+
+.lc__mode-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-right: 1px solid #d4cdc6;
+  font-family: 'Georgia', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5a5550;
+  padding: 0.55rem 0.5rem;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.lc__mode-btn:last-child {
+  border-right: none;
+}
+
+.lc__mode-btn:hover:not(.lc__mode-btn--on) {
+  background: #f2ede8;
+  color: #1a1a1a;
+}
+
+.lc__mode-btn--on {
+  background: #1a1a1a;
+  color: #faf9f7;
+}
+
+/* ── Density Control (§5.3) ─────────────────────────────────── */
+.lc__density-section {
+  margin-bottom: 1.4rem;
+}
+
+/* Header row: label (left) + light-transmission readout (right) */
+.lc__density-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.8rem;
+}
+
+.lc__density-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a837a;
+}
+
+/* Prominent light-transmission percentage */
+.lc__density-transmission {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: #1a1a1a;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Five preset buttons */
+.lc__density-presets {
+  display: flex;
+  gap: 0;
+  margin-bottom: 0.9rem;
+  border: 1px solid #d4cdc6;
+}
+
+.lc__density-preset {
+  flex: 1;
+  background: none;
+  border: none;
+  border-right: 1px solid #d4cdc6;
+  font-family: 'Georgia', serif;
+  cursor: pointer;
+  padding: 0.5rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.lc__density-preset:last-child {
+  border-right: none;
+}
+
+.lc__density-preset:hover:not(.lc__density-preset--on) {
+  background: #f2ede8;
+}
+
+.lc__density-preset--on {
+  background: #fdfaf4;
+  box-shadow: inset 0 0 0 1.5px #c9a43e;
+}
+
+.lc__density-preset-pct {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: #1a1a1a;
+  transition: color 0.15s ease;
+}
+
+.lc__density-preset-name {
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a837a;
+  transition: color 0.15s ease;
+}
+
+.lc__density-preset--on .lc__density-preset-pct {
+  color: #1a1a1a;
+}
+
+.lc__density-preset--on .lc__density-preset-name {
+  color: #b09060;
+}
+
+/* Continuous slider */
+.lc__density-slider {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 2px;
+  background: linear-gradient(to right, #1a1a1a calc(var(--pct, 0%)), #d4cdc6 calc(var(--pct, 0%)));
+  outline: none;
+  cursor: pointer;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.lc__density-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: 2px solid #faf9f7;
+  box-shadow: 0 0 0 1px #1a1a1a;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.lc__density-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: 2px solid #faf9f7;
+  box-shadow: 0 0 0 1px #1a1a1a;
+  cursor: pointer;
+}
+
+.lc__density-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+/* Gradient preview strip — checkerboard base shows transparency */
+.lc__preview-strip {
+  height: 22px;
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+  border: 1px solid #e4dfd8;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(45deg, #e0dbd4 25%, transparent 25%),
+    linear-gradient(-45deg, #e0dbd4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e0dbd4 75%),
+    linear-gradient(-45deg, transparent 75%, #e0dbd4 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+  background-color: #faf9f7;
+}
+
+.lc__preview-strip-inner {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Colour picker rows ───────────────────────────────────────── */
+.lc__color-row {
+  margin-bottom: 1.4rem;
+}
+
+.lc__color-row-label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a837a;
+  margin-bottom: 0.6rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+
+/* Tablet: stack columns */
+@media (max-width: 1100px) {
+  .lc__layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .lc__tint {
+    position: static;
+  }
+
+  .lc {
+    padding: 3rem 1.5rem 9rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .lc {
+    padding: 2rem 1.25rem 10rem;
+  }
+
+  .lc__chips {
+    flex-direction: column;
+  }
+
+  .lc__tint {
+    padding: 2rem 1.5rem;
+  }
+}

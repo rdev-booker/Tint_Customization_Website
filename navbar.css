@@ -1,0 +1,319 @@
+/* ============================================================
+   THE LENS ATELIER — Navbar & Shop Page
+   ============================================================ */
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: #faf9f7;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(250, 249, 247, 0.97);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e4dfd8;
+}
+
+.navbar__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* ── Logo ───────────────────────────────────────────────────── */
+.navbar__logo {
+  text-decoration: none;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.navbar__logo-main {
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+
+/* ── Nav Links ──────────────────────────────────────────────── */
+.navbar__links {
+  display: flex;
+  list-style: none;
+  gap: 2.8rem;
+  align-items: center;
+  /* push links to the right, CTA stays far right */
+  margin-left: auto;
+  margin-right: 2.5rem;
+}
+
+.navbar__link {
+  font-size: 0.78rem;
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5a5550;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Animated underline */
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #1a1a1a;
+  transition: width 0.35s ease;
+}
+
+.navbar__link:hover {
+  color: #1a1a1a;
+}
+
+.navbar__link:hover::after,
+.navbar__link--active::after {
+  width: 100%;
+}
+
+.navbar__link--active {
+  color: #1a1a1a;
+}
+
+/* ── CTA Button ─────────────────────────────────────────────── */
+.navbar__cta {
+  display: inline-block;
+  font-family: 'Georgia', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #faf9f7;
+  background: #1a1a1a;
+  text-decoration: none;
+  padding: 0.72rem 1.5rem;
+  border: 1px solid #1a1a1a;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background 0.28s ease, color 0.28s ease;
+}
+
+.navbar__cta:hover {
+  background: transparent;
+  color: #1a1a1a;
+}
+
+/* Mobile CTA is hidden on desktop */
+.navbar__cta-mobile {
+  display: none;
+}
+
+/* ── Hamburger ──────────────────────────────────────────────── */
+.navbar__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.navbar__burger span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: #1a1a1a;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animate to X when open */
+.navbar__burger--open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.navbar__burger--open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.navbar__burger--open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ── Mobile Menu ────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .navbar__inner {
+    padding: 0 1.5rem;
+    height: 64px;
+  }
+
+  /* Hide desktop links and CTA */
+  .navbar__links {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin: 0;
+    background: #faf9f7;
+    border-top: 1px solid #e4dfd8;
+    border-bottom: 1px solid #e4dfd8;
+    padding: 1.5rem 1.5rem 2rem;
+    /* Collapsed by default */
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: max-height 0.35s ease, opacity 0.3s ease;
+  }
+
+  .navbar__links--open {
+    max-height: 400px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar__links li {
+    width: 100%;
+    border-bottom: 1px solid #ece8e2;
+  }
+
+  .navbar__links li:last-child {
+    border-bottom: none;
+  }
+
+  .navbar__link {
+    display: block;
+    padding: 0.95rem 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+
+  .navbar__link::after {
+    display: none;
+  }
+
+  /* Show CTA inside mobile menu */
+  .navbar__cta-mobile {
+    display: block;
+  }
+
+  .navbar__cta-mobile .navbar__cta {
+    margin-top: 1.2rem;
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem 1.5rem;
+  }
+
+  /* Hide desktop CTA */
+  .navbar__cta-desktop {
+    display: none;
+  }
+
+  /* Show burger */
+  .navbar__burger {
+    display: flex;
+  }
+}
+
+/* ============================================================
+   Shop Page — Hero
+   ============================================================ */
+
+/* Offset content so it clears the fixed nav */
+.shop-main {
+  padding-top: 76px;
+}
+
+@media (max-width: 860px) {
+  .shop-main {
+    padding-top: 64px;
+  }
+}
+
+.shop-hero {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #faf9f7;
+}
+
+.shop-hero__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a837a;
+  margin-bottom: 1.4rem;
+}
+
+.shop-hero__title {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 1.2rem;
+  line-height: 1.1;
+}
+
+.shop-hero__sub {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: #6a6460;
+  font-style: italic;
+  margin-bottom: 2.5rem;
+}
+
+.shop-hero__cta {
+  display: inline-block;
+  font-family: 'Georgia', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  border: 1px solid #1a1a1a;
+  transition: background 0.28s ease, color 0.28s ease;
+}
+
+.shop-hero__cta:hover {
+  background: #1a1a1a;
+  color: #faf9f7;
+}
